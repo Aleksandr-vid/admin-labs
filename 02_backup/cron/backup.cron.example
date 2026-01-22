@@ -1,0 +1,2 @@
+# Каждые 5 минут (пример)
+*/5 * * * * /ABS/PATH/TO/02_backup/backup_once.sh /abs/path/to/dir >/dev/null 2>&1

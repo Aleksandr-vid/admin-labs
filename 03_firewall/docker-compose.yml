@@ -1,0 +1,38 @@
+services:
+  gw:
+    build: ./gw
+    container_name: lab-gw
+    privileged: true
+    networks:
+      wan_net:
+        ipv4_address: 172.18.0.10
+      mgmt_net:
+        ipv4_address: 172.19.0.10
+
+  wan-client:
+    build: ./client
+    container_name: lab-wan
+    command: ["bash", "-lc", "sleep infinity"]
+    networks:
+      wan_net:
+        ipv4_address: 172.18.0.20
+
+  mgmt-client:
+    build: ./client
+    container_name: lab-mgmt
+    command: ["bash", "-lc", "sleep infinity"]
+    networks:
+      mgmt_net:
+        ipv4_address: 172.19.0.20
+
+networks:
+  wan_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24
+  mgmt_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24

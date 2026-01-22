@@ -1,0 +1,12 @@
+[Unit]
+Description=Run lab backup every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=10s
+Persistent=true
+Unit=lab-backup.service
+
+[Install]
+WantedBy=timers.target

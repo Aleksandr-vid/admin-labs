@@ -1,0 +1,7 @@
+[Unit]
+Description=Lab backup (oneshot)
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/lab-backup.env
+ExecStart=/usr/local/bin/backup_once.sh ${TARGET_DIR}

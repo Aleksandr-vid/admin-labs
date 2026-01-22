@@ -1,0 +1,14 @@
+services:
+  ebpf:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    privileged: true
+    pid: host
+    network_mode: host
+    volumes:
+      - /sys:/sys
+      - /lib/modules:/lib/modules:ro
+      - /sys/kernel/debug:/sys/kernel/debug
+    environment:
+      - DURATION_SEC=600
